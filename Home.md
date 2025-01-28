@@ -11,7 +11,7 @@ It couples hits back to the hosting genome assemblies, performs a speedy ANI-bas
 
 `cagecleaner` has primarily been developed as an auxiliary tool to be used in interaction with `cblaster` and `CAGECLEANER`. As such, it expects and produces files that can be processed by these tools. If sufficient demand, parsing additional file formats will be implemented.
 
-# Where to begin?
+## Where to begin?
 Head over to the [Installation](https://github.com/LucoDevro/cagecleaner/wiki/Installation) page to get `cagecleaner` up and running. The How-to page will then show you how to clean up your hit sets.
 
 ## Citations
