@@ -28,7 +28,7 @@ For example, suppose you found a group of gene clusters with similar gene conten
 
 Otherwise, you may find an outlier having a score of 3.17 in a group of hundreds of hits having a score of 3.16.
 
-### Full help message
+## Full help message
 ```
 usage: cagecleaner [-c CORES] [-h] [-v] [-s SESSION_FILE] [-o OUTPUT_DIR] [--keep-downloads] [--keep-dereplication]
                    [--keep-intermediate] [--download-batch DOWNLOAD_BATCH] [-a ANI] [--no-content-revisit]
