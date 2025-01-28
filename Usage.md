@@ -4,6 +4,22 @@
 cagecleaner -s session.json
 ```
 
+## Output files
+This tool will produce seven final output files
+ * `filtered_session.json`: a filtered cblaster session file
+ * `filtered_binary.txt`: a cblaster binary presence/absence table, containing only the retained hits.
+ * `filtered_summary.txt`: a cblaster summary file, containing only the retained hits.
+ * `clusters.txt`: the corresponding cluster IDs from the cblaster summary file for each retained hit.
+ * `genome_cluster_sizes.txt`: a tab-separated text file with the number of genomes in a dereplication genome cluster, referred to by the dereplication representative genome.
+ * `genome_cluster_status.txt`: a tab-separated text file with scaffold IDs, their representative genome assembly and their dereplication status.
+ * `scaffold_assembly_pairs.txt`: a tab-separated text file with scaffold IDs and the IDs of the genome assemblies of which they are part.
+    
+There are four possible dereplication statuses:
+ * `dereplication_representative`: this scaffold is part of the genome assembly that has been selected as the representative of a genome cluster.
+ * `readded_by_content`: this scaffold has been kept as it contains a hit that is different in content from the one of the dereplication representative.
+ * `readded_by_score`: this scaffold has been kept as it contains a hit that has an outlier cblaster score.
+ * `redundant`: this scaffold has not been retained and is therefore removed from the final output.
+
 ## Some words about hit recovery
 The diversity in genomes does not always correlate well with the diversity in gene clusters. As a result, a dereplication only on the genome level may miss diversity in gene clusters.
 `cagecleaner` recovers cluster diversity using the two strategies outlined below.
