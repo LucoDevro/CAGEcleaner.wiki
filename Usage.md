@@ -1,0 +1,83 @@
+## Simplest use case
+`cagecleaner` requires only the `cblaster` session file of the run you would like to have dereplicated. A dereplication run using the default settings can be started as simply as:
+```
+cagecleaner -s session.json
+```
+
+## Some words about hit recovery
+The diversity in genomes does not always correlate well with the diversity in gene clusters. As a result, a dereplication only on the genome level may miss diversity in gene clusters.
+`cagecleaner` recovers cluster diversity using the two strategies outlined below.
+### Cluster content
+This strategy assesses the number of homologs that were found for each query gene.
+
+For example, suppose you found two groups of hits. Group 1 has one gene A and one gene B, and contains the hit that was retained due to the genomic dereplication. On the other hand, group 2 has two genes A and one gene B. If you would only reduce redundancy by dereplicating genomes, group 2 would not be represented anymore.
+
+In each content group not containing the dereplication representative hit, the hit to be retained is chosen randomly.
+
+*NOTE: this recovery method may also recover redundant cluster hits of which a query homolog was missed by BLAST, for example because of a too high e-value.*
+### Homology score
+This strategy assesses the cblaster score of each hit, which is related to the BLAST score.
+
+For example, suppose you found a group of gene clusters with similar gene contents. However, there is a cluster X that has evolved quite rapidly, or that has swapped one of its genes for a paralog. This shift translates in a more remote homology and thus a lower cblaster score. This diverging score is identified using outlier statistics and the hit is retained. If you would only reduce redundancy by dereplicating genomes, cluster X would have been lost.
+
+*NOTE1: When recovery by cluster content is enabled, outliers are determined per content group.*
+
+*NOTE2: Outliers are currently being detected using z-scores. If sufficient demand, other metrics will be implemented as well.*
+
+*NOTE3: By default, outliers scores are required to be sufficiently different from the mean score, implemented using an absolute score threshold.*
+
+Otherwise, you may find an outlier having a score of 3.17 in a group of hundreds of hits having a score of 3.16.
+
+### Full help message
+```
+usage: cagecleaner [-c CORES] [-h] [-v] [-s SESSION_FILE] [-o OUTPUT_DIR] [--keep-downloads] [--keep-dereplication]
+                   [--keep-intermediate] [--download-batch DOWNLOAD_BATCH] [-a ANI] [--no-content-revisit]
+                   [--no-score-revisit] [--min-z-score ZSCORE_OUTLIER_THRESHOLD]
+                   [--min-score-diff MINIMAL_SCORE_DIFFERENCE]
+
+    cagecleaner: A tool to remove redundancy from cblaster hits.
+    
+    cagecleaner reduces redundancy in cblaster hit sets by dereplicating the genomes containing the hits. 
+    It can also recover hits that would have been omitted by this dereplication if they have a different gene cluster content
+    or an outlier cblaster score.
+    
+    cagecleaner first retrieves the assembly accession IDs of each cblaster hit via NCBI Entrez-Direct utilities, 
+    then downloads these assemblies using NCBI Datasets CLI, and then dereplicates these assemblies using skDER.
+    By default, cblaster hits that have an alternative gene cluster content or an outlier cblaster score 
+    (calculated via z-scores) are recovered as well.
+                                     
+
+General:
+  -c CORES, --cores CORES
+                        Number of cores to use (default: 1)
+  -h, --help            Show this help message and exit
+  -v, --version         show program's version number and exit
+
+Input / Output:
+  -s SESSION_FILE, --session SESSION_FILE
+                        Path to cblaster session file
+  -o OUTPUT_DIR, --output OUTPUT_DIR
+                        Output directory (default: current working directory)
+  --keep-downloads      Keep downloaded genomes
+  --keep-dereplication  Keep skDER output
+  --keep-intermediate   Keep all intermediate data. This overrules other keep flags.
+
+Download:
+  --download-batch DOWNLOAD_BATCH
+                        Number of genomes to download in one batch (default: 300)
+
+Dereplication:
+  -a ANI, --ani ANI     ANI dereplication threshold (default: 99.0)
+
+Hit recovery:
+  --no-content-revisit  Skip recovering hits by cluster content
+  --no-score-revisit    Skip recovering hits by outlier scores
+  --min-z-score ZSCORE_OUTLIER_THRESHOLD
+                        z-score threshold to consider hits outliers (default: 2.0)
+  --min-score-diff MINIMAL_SCORE_DIFFERENCE
+                        minimum cblaster score difference between hits to be considered different. Discards outlier
+                        hits with a score difference below this threshold. (default: 0.1)
+
+    Lucas De Vrieze, 2025
+    (c) Masschelein lab, VIB
+```
