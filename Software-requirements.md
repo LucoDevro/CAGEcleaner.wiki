@@ -6,7 +6,7 @@ This is the full list of software dependencies.
   - ncbi-datasets-cli
   - entrez-direct
   - pandas
-  - python=3.12.0
+  - python>=3.12.0
   - scipy=1.14.1
   - skder>=1.3.1
   - cblaster>=1.3.20
