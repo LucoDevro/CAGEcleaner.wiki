@@ -1,20 +1,20 @@
-## :question: The problem
+## The problem
 Genome mining tools largely benefit from larger sequence databases to search in. However, current large genomic databases (such as NCBI RefSeq) often contain a high level of redundancy. Popular BLAST-based genome mining tools such as [`cblaster`](https://github.com/gamcil/cblaster) and [`CAGECAT`](https://cagecat.bioinformatics.nl/) propagate this redundancy into their hit sets, which tends to overcomplicate  downstream analyses, such as visualisations using [`clinker`](https://github.com/gamcil/clinker). These redundant hit sets are often filtered manually or by gene cluster-level clustering using [`BiG-SCAPE`](https://github.com/medema-group/BiG-SCAPE). However, a manual curation is often too crude, cutting away gene cluster diversity, while curation using `BiG-SCAPE` ignores HGT events and other evolutionary events in which the gene cluster evolves differently than the overall genome.
 
-## :heavy_check_mark:  The solution
+## The solution
 `CAGEcleaner` is a redundancy removal tool for gene clusters that dereplicates hits at the genome level. In addition, it can go the extra mile to preserve gene cluster diversity.
 
 More specifically, it links contigs with hits to the hosting genome assemblies, automatically downloads these assemblies and then performs a speedy ANI-based full genome dereplication. Finally, it couples the dereplicated genomes back to their corresponding gene cluster hits. Optionally, it can enrich the reduced hit sets again by recovering the more diverse hits from an assessment of gene cluster contents and homology scores.
 
-## :exclamation: Some caveats
+## Some caveats
 `CAGEcleaner` currently does not come with its own genome QC module. Low-quality assemblies may be retained unnecessarily, resulting in a less efficient dereplication.
 
 `CAGEcleaner` has primarily been developed as an auxiliary tool to be used in interaction with `cblaster` and/or `CAGECAT`. As such, it expects and produces files that can be processed by these tools. If sufficient demand, parsing additional file formats will be implemented.
 
-## :toolbox: Where to begin?
+## Where to begin?
 Head over to the [Installation](https://github.com/LucoDevro/cagecleaner/wiki/Installation) page to get `CAGEcleaner` up and running. The How-to page will then show you how to clean up your hit sets.
 
-## :book: Citations
+## Citations
 If you found `CAGEcleaner` useful, please cite our manuscript:
 
 ```
