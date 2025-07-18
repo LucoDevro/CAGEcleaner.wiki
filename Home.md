@@ -18,7 +18,7 @@ Head over to the [Installation](https://github.com/LucoDevro/cagecleaner/wiki/In
 If you found `CAGEcleaner` useful, please cite our manuscript:
 
 ```
-De Vrieze, L., Biltjes, M., Lukashevich, S., Tsurumi, K., Masschelein, J. (2025) CAGEcleaner: reducing genomic redundancy in gene cluster mining. bioRxiv https://doi.org/10.1101/2025.02.19.639057
+De Vrieze, L., Biltjes, M., Lukashevich, S., Tsurumi, K., Masschelein, J. (2025) CAGEcleaner: reducing genomic redundancy in gene cluster mining. Bioinformatics, Volume 41, Issue 7, https://doi.org/10.1093/bioinformatics/btaf373
 ```
 
 `CAGEcleaner` relies heavily on the `skDER` genome dereplication tool and its main dependency `skani`, so please give these proper credit as well.
