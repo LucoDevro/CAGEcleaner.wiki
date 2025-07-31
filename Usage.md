@@ -4,6 +4,13 @@
 cagecleaner -s session.json
 ```
 
+If `cblaster` was run in local mode, you can provide the path to your local genome folder as follows:
+```
+cagecleaner -s session.json -g <path_to_local_genome_folder>
+```
+The local genome folder can contain FASTA or GenBank files. Accepted formats are .fasta, .fa, .fna, .gbff, .gbk and .gb (gzipped is also allowed). The simplest is to provide the path you used when running `cblaster makedb`, which either contains FASTA and gff files, or GenBank files. 
+
+
 ## Output files
 This tool will produce seven final output files
  * `filtered_session.json`: a filtered cblaster session file
@@ -46,21 +53,14 @@ Otherwise, you may find an outlier having a score of 3.17 in a group of hundreds
 
 ## Full help message
 ```
-usage: cagecleaner [-c CORES] [-h] [-v] [-s SESSION_FILE] [-o OUTPUT_DIR] [--keep-downloads] [--keep-dereplication]
-                   [--keep-intermediate] [--download-batch DOWNLOAD_BATCH] [-a ANI] [--no-content-revisit]
-                   [--no-score-revisit] [--min-z-score ZSCORE_OUTLIER_THRESHOLD]
-                   [--min-score-diff MINIMAL_SCORE_DIFFERENCE]
+usage: cagecleaner [-c CORES] [-h] [-v] [--verbose] [-s SESSION_FILE] [-g LOCAL_GENOME_FOLDER] [-o OUTPUT_DIR] [-t TEMP_DIR] [-exs EXCLUDED_SCAFFOLDS] [-exa EXCLUDED_ASSEMBLIES] [--keep_downloads] [--keep_dereplication]
+                   [--keep_intermediate] [--download_batch DOWNLOAD_BATCH] [-a ANI] [--no_recovery_content] [--no_recovery_score] [--min_z_score ZSCORE_OUTLIER_THRESHOLD] [--min_score_diff MINIMAL_SCORE_DIFFERENCE]
 
     cagecleaner: A tool to remove redundancy from cblaster hits.
     
     cagecleaner reduces redundancy in cblaster hit sets by dereplicating the genomes containing the hits. 
     It can also recover hits that would have been omitted by this dereplication if they have a different gene cluster content
     or an outlier cblaster score.
-    
-    cagecleaner first retrieves the assembly accession IDs of each cblaster hit via NCBI Entrez-Direct utilities, 
-    then downloads these assemblies using NCBI Datasets CLI, and then dereplicates these assemblies using skDER.
-    By default, cblaster hits that have an alternative gene cluster content or an outlier cblaster score 
-    (calculated via z-scores) are recovered as well.
                                      
 
 General:
@@ -68,32 +68,43 @@ General:
                         Number of cores to use (default: 1)
   -h, --help            Show this help message and exit
   -v, --version         show program's version number and exit
+  --verbose             Enable verbose logging
 
 Input / Output:
   -s SESSION_FILE, --session SESSION_FILE
                         Path to cblaster session file
+  -g LOCAL_GENOME_FOLDER, --genomes LOCAL_GENOME_FOLDER
+                        [Only relevant for local cblaster sessions] Path to local genome folder containing genome files. Accepted formats are FASTA and GenBank [.fasta; .fna; .fa; .gbff; .gbk; .gb]. Files can be gzipped. Folder can
+                        contain other files. (default: current working directory)
   -o OUTPUT_DIR, --output OUTPUT_DIR
                         Output directory (default: current working directory)
-  --keep-downloads      Keep downloaded genomes
-  --keep-dereplication  Keep skDER output
-  --keep-intermediate   Keep all intermediate data. This overrules other keep flags.
+  -t TEMP_DIR, --temp TEMP_DIR
+                        Path to store temporary files (default: your system's default temporary directory).
+  -exs EXCLUDED_SCAFFOLDS, --exclude_scaffolds EXCLUDED_SCAFFOLDS
+                        Scaffolds IDs to be excluded from the hit set (comma-separated). For local cblaster sessions, duplicate scaffold IDs can be further specified using the following format: <assembly_ID>:<scaffold_ID>.
+  -exa EXCLUDED_ASSEMBLIES, --exclude_assemblies EXCLUDED_ASSEMBLIES
+                        Assembly IDs to be excluded from the hit set (comma-seperated).
+  --keep_downloads      Keep downloaded genomes
+  --keep_dereplication  Keep skDER output
+  --keep_intermediate   Keep all intermediate data. This overrules other keep flags.
 
 Download:
-  --download-batch DOWNLOAD_BATCH
+  --download_batch DOWNLOAD_BATCH
                         Number of genomes to download in one batch (default: 300)
 
 Dereplication:
   -a ANI, --ani ANI     ANI dereplication threshold (default: 99.0)
 
 Hit recovery:
-  --no-content-revisit  Skip recovering hits by cluster content
-  --no-score-revisit    Skip recovering hits by outlier scores
-  --min-z-score ZSCORE_OUTLIER_THRESHOLD
+  --no_recovery_content
+                        Skip recovering hits by cluster content (default: False)
+  --no_recovery_score   Skip recovering hits by outlier scores (default: False)
+  --min_z_score ZSCORE_OUTLIER_THRESHOLD
                         z-score threshold to consider hits outliers (default: 2.0)
-  --min-score-diff MINIMAL_SCORE_DIFFERENCE
-                        minimum cblaster score difference between hits to be considered different. Discards outlier
-                        hits with a score difference below this threshold. (default: 0.1)
+  --min_score_diff MINIMAL_SCORE_DIFFERENCE
+                        minimum cblaster score difference between hits to be considered different. Discards outlier hits with a score difference below this threshold. (default: 0.1)
 
     Lucas De Vrieze, 2025
     (c) Masschelein lab, VIB
+
 ```
