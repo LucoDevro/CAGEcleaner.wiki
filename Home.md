@@ -4,7 +4,7 @@ Genome mining tools largely benefit from larger sequence databases to search in.
 ## The solution
 `CAGEcleaner` is a redundancy removal tool for gene clusters that dereplicates hits at the genome level. In addition, it can go the extra mile to preserve gene cluster diversity.
 
-More specifically, it links contigs with hits to the hosting genome assemblies, automatically downloads these assemblies and then performs a speedy ANI-based full genome dereplication. Finally, it couples the dereplicated genomes back to their corresponding gene cluster hits. Optionally, it can enrich the reduced hit sets again by recovering the more diverse hits from an assessment of gene cluster contents and homology scores.
+More specifically, it links contigs with hits to the hosting genome assemblies, automatically downloads these assemblies, or couples them back to a local database, and then performs a speedy ANI-based full genome dereplication. Finally, it couples the dereplicated genomes back to their corresponding gene cluster hits. Optionally, it can enrich the reduced hit sets again by recovering the more diverse hits from an assessment of gene cluster contents and homology scores.
 
 ## Some caveats
 `CAGEcleaner` currently does not come with its own genome QC module. Low-quality assemblies may be retained unnecessarily, resulting in a less efficient dereplication.
