@@ -8,7 +8,7 @@ If `cblaster` was run in local mode, you can provide the path to your local geno
 ```
 cagecleaner -s session.json -g <path_to_local_genome_folder>
 ```
-The local genome folder can contain FASTA or GenBank files. Accepted formats are .fasta, .fa, .fna, .gbff, .gbk and .gb (gzipped is also allowed). The simplest is to provide the path you used when running `cblaster makedb`, which either contains FASTA and gff files, or GenBank files. 
+The local genome folder can contain FASTA or GenBank files. Accepted formats are .fasta, .fa, .fna, .gbff, .gbk and .gb (gzipped is also allowed). The simplest is to provide the path you used when running `cblaster makedb`, which either contains FASTA and gff files, or GenBank files (currently only on dev branch, official release coming soon!). 
 
 
 ## Output files
