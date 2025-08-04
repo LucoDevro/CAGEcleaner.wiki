@@ -4,7 +4,7 @@
 cagecleaner -s session.json
 ```
 
-If `cblaster` was run in local mode, you also need to provide the path to your local genome folder:
+If `cblaster` was run in local or HMM mode, you also need to provide the path to your local genome folder:
 ```
 cagecleaner -s session.json -g <path_to_local_genome_folder>
 ```
