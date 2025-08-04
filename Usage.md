@@ -4,11 +4,11 @@
 cagecleaner -s session.json
 ```
 
-If `cblaster` was run in local mode, you can provide the path to your local genome folder as follows:
+If `cblaster` was run in local mode, you also need to provide the path to your local genome folder:
 ```
 cagecleaner -s session.json -g <path_to_local_genome_folder>
 ```
-The local genome folder can contain FASTA or GenBank files. Accepted formats are .fasta, .fa, .fna, .gbff, .gbk and .gb (gzipped is also allowed). The simplest is to provide the path you used when running `cblaster makedb`, which either contains FASTA and gff files, or GenBank files (currently only on dev branch, official release coming soon!). 
+The local genome folder can contain FASTA or GenBank files. Accepted file extensions are .fasta, .fa, .fna, .gbff, .gbk and .gb (gzipping allowed). The simplest is to provide the path to your genome database made by running `cblaster makedb`, which either contains FASTA and gff files, or GenBank files. 
 
 
 ## Output files
@@ -53,8 +53,11 @@ Otherwise, you may find an outlier having a score of 3.17 in a group of hundreds
 
 ## Full help message
 ```
-usage: cagecleaner [-c CORES] [-h] [-v] [--verbose] [-s SESSION_FILE] [-g LOCAL_GENOME_FOLDER] [-o OUTPUT_DIR] [-t TEMP_DIR] [-exs EXCLUDED_SCAFFOLDS] [-exa EXCLUDED_ASSEMBLIES] [--keep_downloads] [--keep_dereplication]
-                   [--keep_intermediate] [--download_batch DOWNLOAD_BATCH] [-a ANI] [--no_recovery_content] [--no_recovery_score] [--min_z_score ZSCORE_OUTLIER_THRESHOLD] [--min_score_diff MINIMAL_SCORE_DIFFERENCE]
+usage: cagecleaner [-c CORES] [-h] [-v] [--verbose] [-s SESSION_FILE] [-g LOCAL_GENOME_FOLDER] [-o OUTPUT_DIR]
+                   [-t TEMP_DIR] [-exs EXCLUDED_SCAFFOLDS] [-exa EXCLUDED_ASSEMBLIES] [-bys SCAFFOLDS_TO_BYPASS]
+                   [-bya ASSEMBLIES_TO_BYPASS] [--keep_downloads] [--keep_dereplication] [--keep_intermediate]
+                   [--download_batch DOWNLOAD_BATCH] [-a ANI] [--no_recovery_content] [--no_recovery_score]
+                   [--min_z_score ZSCORE_OUTLIER_THRESHOLD] [--min_score_diff MINIMAL_SCORE_DIFFERENCE]
 
     cagecleaner: A tool to remove redundancy from cblaster hits.
     
@@ -74,16 +77,25 @@ Input / Output:
   -s SESSION_FILE, --session SESSION_FILE
                         Path to cblaster session file
   -g LOCAL_GENOME_FOLDER, --genomes LOCAL_GENOME_FOLDER
-                        [Only relevant for local cblaster sessions] Path to local genome folder containing genome files. Accepted formats are FASTA and GenBank [.fasta; .fna; .fa; .gbff; .gbk; .gb]. Files can be gzipped. Folder can
-                        contain other files. (default: current working directory)
+                        [Only relevant for local cblaster sessions] Path to local genome folder containing genome
+                        files. Accepted formats are FASTA and GenBank [.fasta; .fna; .fa; .gbff; .gbk; .gb]. Files
+                        can be gzipped. Folder can contain other files. (default: current working directory)
   -o OUTPUT_DIR, --output OUTPUT_DIR
                         Output directory (default: current working directory)
   -t TEMP_DIR, --temp TEMP_DIR
                         Path to store temporary files (default: your system's default temporary directory).
   -exs EXCLUDED_SCAFFOLDS, --exclude_scaffolds EXCLUDED_SCAFFOLDS
-                        Scaffolds IDs to be excluded from the hit set (comma-separated). For local cblaster sessions, duplicate scaffold IDs can be further specified using the following format: <assembly_ID>:<scaffold_ID>.
+                        Scaffolds IDs to be excluded from the hit set (comma-separated). For local cblaster
+                        sessions, duplicate scaffold IDs can be further specified using the following format:
+                        <assembly_ID>:<scaffold_ID>.
   -exa EXCLUDED_ASSEMBLIES, --exclude_assemblies EXCLUDED_ASSEMBLIES
                         Assembly IDs to be excluded from the hit set (comma-seperated).
+  -bys SCAFFOLDS_TO_BYPASS, --bypass_scaffolds SCAFFOLDS_TO_BYPASS
+                        Scaffold IDs that should bypass dereplication (comma-separated). These IDs will not be
+                        filtered and end up in the final output in any case.
+  -bya ASSEMBLIES_TO_BYPASS, --bypass_assemblies ASSEMBLIES_TO_BYPASS
+                        Assembly IDs that should bypass dereplication (comma-separated). These IDs will not be
+                        filtered and end up in the final output in any case.
   --keep_downloads      Keep downloaded genomes
   --keep_dereplication  Keep skDER output
   --keep_intermediate   Keep all intermediate data. This overrules other keep flags.
@@ -102,9 +114,9 @@ Hit recovery:
   --min_z_score ZSCORE_OUTLIER_THRESHOLD
                         z-score threshold to consider hits outliers (default: 2.0)
   --min_score_diff MINIMAL_SCORE_DIFFERENCE
-                        minimum cblaster score difference between hits to be considered different. Discards outlier hits with a score difference below this threshold. (default: 0.1)
+                        minimum cblaster score difference between hits to be considered different. Discards outlier
+                        hits with a score difference below this threshold. (default: 0.1)
 
     Lucas De Vrieze, 2025
     (c) Masschelein lab, VIB
-
 ```
