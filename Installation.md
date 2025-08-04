@@ -26,14 +26,14 @@ docker run lucodevro/cagecleaner -v <your-cblaster-session>:session.json -v <you
 cagecleaner -s session.json -o output
 ```
 
-## Installing from PyPi
-`CAGEcleaner` is also installable from PyPi using `pip`, yet we know there may be issues with getting the NCBI Datasets CLI and/or Entrez Direct installed properly. So either install these dependencies separately or use one of the other installation options of CAGEcleaner.
-```
-pip install cagecleaner
-```
-
 ## Installing from GitHub
 Alternatively, it is also possible to install the latest semi-stable development version by cloning this repository and running the following command at the root of your local copy of this repository.
 ```
 pip install .
+```
+
+## Installing from PyPi *[Not recommended]*
+`CAGEcleaner` is also installable from PyPi using `pip`, yet we do not recommend using this approach as some dependencies may not be available from PyPi (NCBI Datasets CLI, Entrez Direct, any2fasta) and therefore should be installed beforehand. So either make sure you have installed these dependencies separately, or use one of the other installation options.
+```
+pip install cagecleaner
 ```
