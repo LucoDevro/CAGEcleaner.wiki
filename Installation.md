@@ -1,5 +1,5 @@
 ## Installing from Bioconda
-This the recommended and most straightforward way to install `CAGEcleaner`. It should work on any Linux or MacOS system. Create a fresh `conda` environment as well to keep it from meddling with your other tools. You can install `CAGEcleaner` either directly from Bioconda 
+This is the recommended and most straightforward way to install `CAGEcleaner`. It should work on any Linux or MacOS system. Create a fresh `conda` environment as well to keep it from meddling with your other tools. You can install `CAGEcleaner` either directly from Bioconda 
 ```
 conda create -n cagecleaner -c bioconda -c conda-forge cagecleaner
 ```
