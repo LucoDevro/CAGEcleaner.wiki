@@ -2,12 +2,12 @@
 
 This is the full list of software dependencies.
 
+  - python>=3.12.0
   - biopython
   - ncbi-datasets-cli
   - entrez-direct
   - pandas
-  - python>=3.12.0
   - scipy=1.14.1
   - skder>=1.3.1
   - cblaster>=1.3.20
-  - any2fasta>=0.4.2
+  - any2fasta
