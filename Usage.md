@@ -8,8 +8,9 @@ If `cblaster` was run in local mode, you also need to provide the path to your l
 ```
 cagecleaner -s session.json -g <path_to_local_genome_folder>
 ```
-The local genome folder can contain FASTA or GenBank files. Accepted file extensions are .fasta, .fa, .fna, .gbff, .gbk and .gb (gzipping allowed). The simplest is to provide the path to your genome database made by running `cblaster makedb`, which either contains FASTA and gff files, or GenBank files. 
+The local genome folder can contain FASTA or GenBank files. Accepted file extensions are .fasta, .fa, .fna, .gbff, .gbk and .gb (gzipping allowed). The simplest is to provide the path to your genome database made by running `cblaster makedb`, which either contains FASTA and gff files, or GenBank files.
 
+For other features, please refer to the full help message at the bottom of this page.
 
 ## Output files
 This tool will produce seven final output files
@@ -54,10 +55,11 @@ Otherwise, you may find an outlier having a score of 3.17 in a group of hundreds
 ## Full help message
 ```
 usage: cagecleaner [-c CORES] [-h] [-v] [--verbose] [-s SESSION_FILE] [-g LOCAL_GENOME_FOLDER] [-o OUTPUT_DIR]
-                   [-t TEMP_DIR] [-exs EXCLUDED_SCAFFOLDS] [-exa EXCLUDED_ASSEMBLIES] [-bys SCAFFOLDS_TO_BYPASS]
-                   [-bya ASSEMBLIES_TO_BYPASS] [--keep_downloads] [--keep_dereplication] [--keep_intermediate]
-                   [--download_batch DOWNLOAD_BATCH] [-a ANI] [--no_recovery_content] [--no_recovery_score]
-                   [--min_z_score ZSCORE_OUTLIER_THRESHOLD] [--min_score_diff MINIMAL_SCORE_DIFFERENCE]
+                   [-t TEMP_DIR] [--keep_downloads] [--keep_dereplication] [--keep_intermediate]
+                   [-bys SCAFFOLDS_TO_BYPASS] [-bya ASSEMBLIES_TO_BYPASS] [-exs EXCLUDED_SCAFFOLDS]
+                   [-exa EXCLUDED_ASSEMBLIES] [--download_batch DOWNLOAD_BATCH] [-a ANI] [--no_recovery_content]
+                   [--no_recovery_score] [--min_z_score ZSCORE_OUTLIER_THRESHOLD]
+                   [--min_score_diff MINIMAL_SCORE_DIFFERENCE]
 
     cagecleaner: A tool to remove redundancy from cblaster hits.
     
@@ -73,7 +75,7 @@ General:
   -v, --version         show program's version number and exit
   --verbose             Enable verbose logging
 
-Input / Output:
+File inputs and outputs:
   -s SESSION_FILE, --session SESSION_FILE
                         Path to cblaster session file
   -g LOCAL_GENOME_FOLDER, --genomes LOCAL_GENOME_FOLDER
@@ -84,21 +86,23 @@ Input / Output:
                         Output directory (default: current working directory)
   -t TEMP_DIR, --temp TEMP_DIR
                         Path to store temporary files (default: your system's default temporary directory).
-  -exs EXCLUDED_SCAFFOLDS, --exclude_scaffolds EXCLUDED_SCAFFOLDS
-                        Scaffolds IDs to be excluded from the hit set (comma-separated). For local cblaster
-                        sessions, duplicate scaffold IDs can be further specified using the following format:
-                        <assembly_ID>:<scaffold_ID>.
-  -exa EXCLUDED_ASSEMBLIES, --exclude_assemblies EXCLUDED_ASSEMBLIES
-                        Assembly IDs to be excluded from the hit set (comma-seperated).
-  -bys SCAFFOLDS_TO_BYPASS, --bypass_scaffolds SCAFFOLDS_TO_BYPASS
-                        Scaffold IDs that should bypass dereplication (comma-separated). These IDs will not be
-                        filtered and end up in the final output in any case.
-  -bya ASSEMBLIES_TO_BYPASS, --bypass_assemblies ASSEMBLIES_TO_BYPASS
-                        Assembly IDs that should bypass dereplication (comma-separated). These IDs will not be
-                        filtered and end up in the final output in any case.
   --keep_downloads      Keep downloaded genomes
   --keep_dereplication  Keep skDER output
   --keep_intermediate   Keep all intermediate data. This overrules other keep flags.
+
+Analysis inputs and outputs:
+  For local cblaster sessions, duplicate scaffold IDs can be further specified using the following format: <assembly_ID>:<scaffold_ID>.
+
+  -bys SCAFFOLDS_TO_BYPASS, --bypass_scaffolds SCAFFOLDS_TO_BYPASS
+                        Scaffold IDs that should bypass dereplication (comma-separated). These IDs will end up in
+                        the final output in any case.
+  -bya ASSEMBLIES_TO_BYPASS, --bypass_assemblies ASSEMBLIES_TO_BYPASS
+                        Assembly IDs that should bypass dereplication (comma-separated). These IDs will end up in
+                        the final output in any case.
+  -exs EXCLUDED_SCAFFOLDS, --exclude_scaffolds EXCLUDED_SCAFFOLDS
+                        Scaffolds IDs to be excluded from the hit set (comma-separated).
+  -exa EXCLUDED_ASSEMBLIES, --exclude_assemblies EXCLUDED_ASSEMBLIES
+                        Assembly IDs to be excluded from the hit set (comma-seperated).
 
 Download:
   --download_batch DOWNLOAD_BATCH
