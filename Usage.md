@@ -17,7 +17,7 @@ This tool will produce six final output files:
  * `filtered_session.json`: a filtered cblaster session file
  * `filtered_binary.txt`: a cblaster binary presence/absence table, containing only the retained hits.
  * `filtered_summary.txt`: a cblaster summary file, containing only the retained hits.
- * `extended_binary.txt`: An extended binary table with extra columns 'representative' and 'dereplication_status'. In remote mode a column 'assembly_file' with the corresponding genome file for each row is also present.
+ * `extended_binary_table.txt`: An extended binary table with extra columns 'representative' and 'dereplication_status'. In remote mode a column 'assembly_file' with the corresponding genome file for each row is also present.
  * `retained_cluster_numbers.txt`: the corresponding cluster IDs from the cblaster summary file for each retained hit.
  * `genome_cluster_sizes.txt`: a tab-separated text file with the number of genomes in each dereplication genome cluster.
  
