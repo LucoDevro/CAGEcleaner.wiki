@@ -8,19 +8,19 @@ If `cblaster` was run in local or HMM mode, you also need to provide the path to
 ```
 cagecleaner -s session.json -g <path_to_local_genome_folder>
 ```
-The local genome folder can contain FASTA or GenBank files. Accepted file extensions are .fasta, .fa, .fna, .gbff, .gbk and .gb (gzipping allowed). The simplest is to provide the path to your genome database made by running `cblaster makedb`, which either contains FASTA and gff files, or GenBank files.
+The local genome folder can contain FASTA or GenBank files. Accepted file extensions are .fasta, .fa, .fna, .gbff, .gbk and .gb (gzipping allowed). The simplest is to provide the path to the genome folder used when running `cblaster makedb`, which either contains FASTA and gff files, or GenBank files.
 
 For other features, please refer to the full help message at the bottom of this page.
 
 ## Output files
-This tool will produce seven final output files
+This tool will produce six final output files:
  * `filtered_session.json`: a filtered cblaster session file
  * `filtered_binary.txt`: a cblaster binary presence/absence table, containing only the retained hits.
  * `filtered_summary.txt`: a cblaster summary file, containing only the retained hits.
- * `clusters.txt`: the corresponding cluster IDs from the cblaster summary file for each retained hit.
- * `genome_cluster_sizes.txt`: a tab-separated text file with the number of genomes in a dereplication genome cluster, referred to by the dereplication representative genome.
- * `genome_cluster_status.txt`: a tab-separated text file with scaffold IDs, their representative genome assembly and their dereplication status.
- * `scaffold_assembly_pairs.txt`: a tab-separated text file with scaffold IDs and the IDs of the genome assemblies of which they are part.
+ * `extended_binary.txt`: An extended binary table with extra columns 'representative' and 'dereplication_status'. In remote mode a column 'assembly_file' with the corresponding genome file for each row is also present.
+ * `retained_cluster_numbers.txt`: the corresponding cluster IDs from the cblaster summary file for each retained hit.
+ * `genome_cluster_sizes.txt`: a tab-separated text file with the number of genomes in each dereplication genome cluster.
+ 
     
 There are four possible dereplication statuses:
  * `dereplication_representative`: this scaffold is part of the genome assembly that has been selected as the representative of a genome cluster.
@@ -31,6 +31,7 @@ There are four possible dereplication statuses:
 ## Some words about hit recovery
 The diversity in genomes does not always correlate well with the diversity in gene clusters. As a result, a dereplication only on the genome level may miss diversity in gene clusters.
 `cagecleaner` recovers cluster diversity using the two strategies outlined below.
+
 ### Cluster content
 This strategy assesses the number of homologs that were found for each query gene.
 
@@ -39,6 +40,7 @@ For example, suppose you found two groups of hits. Group 1 has one gene A and on
 In each content group not containing the dereplication representative hit, the hit to be retained is chosen randomly.
 
 *NOTE: this recovery method may also recover redundant cluster hits of which a query homolog was missed by BLAST, for example because of a too high e-value.*
+
 ### Homology score
 This strategy assesses the cblaster score of each hit, which is related to the BLAST score.
 
@@ -52,36 +54,115 @@ For example, suppose you found a group of gene clusters with similar gene conten
 
 Otherwise, you may find an outlier having a score of 3.17 in a group of hundreds of hits having a score of 3.16.
 
+### Example hit recovery
+Lets' consider an example binary table output table where `cagecleaner` has added the representative (based on genome comparison), and the dereplication status (relating to the scaffold) for each row:
+
+
+|Organism |Scaffold       |Score       |Gene1       |Gene2       |Gene3       |Representative       |Dereplication status       |
+|-------|-------|-------|-------|-------|-------|-------|-------|
+|org1       |scaff1       |3.17       |1       |1       |1       |org1       |dereplication_representative       |
+|org2       |scaff2       |3.16       |1       |1       |1       |org1       |redundant       |
+|org3       |scaff3       |3.17       |1       |0       |1       |org1       |redundant       |
+|org4       |scaff4       |3.17       |1       |1       |1       |org4       |dereplication_representative       |
+|org5       |scaff5       |2.92       |1       |0       |1       |org4       |redundant       |
+|org6       |scaff6       |3.12       |1       |0       |1       |org4       |redundant       |
+|org7       |scaff7       |3.16       |1       |1       |1       |org4       |redundant       |
+|org8       |scaff8       |3.14       |1       |0       |1       |org4       |redundant       |
+
+The first step is to group the rows based on their corresponding representative genomes. In this case, there are two groups; org1 and org4. This will result in the following two tables:
+
+
+
+REPRESENTATIVE = org1:
+|Organism |Scaffold       |Score       |Gene1       |Gene2       |Gene3       |Representative       |Dereplication status       |
+|-------|-------|-------|-------|-------|-------|-------|-------|
+|org1       |scaff1       |3.17       |1       |1       |1       |org1       |dereplication_representative       |
+|org2       |scaff2       |3.16       |1       |1       |1       |org1       |redundant       |
+|org3       |scaff3       |3.17       |1       |0       |1       |org1       |redundant       |
+
+
+REPRESENTATIVE = org4:
+
+|Organism |Scaffold       |Score       |Gene1       |Gene2       |Gene3       |Representative       |Dereplication status       |
+|-------|-------|-------|-------|-------|-------|-------|-------|
+|org4       |scaff4       |3.17       |1       |1       |1       |org4       |dereplication_representative       |
+|org5       |scaff5       |2.92       |1       |0       |1       |org4       |redundant       |
+|org6       |scaff6       |3.12       |1       |0       |1       |org4       |redundant       |
+|org7       |scaff7       |3.16       |1       |1       |1       |org4       |redundant       |
+|org8       |scaff8       |3.14       |1       |0       |1       |org4       |redundant       |
+
+Now notice that the gene cluster composition varies within the groupings, something that might also occur in a real-life example. Some hits contain all the genes from the queries, whereas others are missing gene2. In the first grouping, org3 is missing gene2. If recovery by content is enabled, cagecleaner will make two groups and select a random representative for each group if it doesn't contain a dereplication representative. Hence, in this case, two hits are retained: org1 as representative for the structural group of org1 and org2, and org3 for its own structural group.
+
+
+ALL GENES PRESENT:
+|Organism |Scaffold       |Score       |Gene1       |Gene2       |Gene3       |Representative       |Dereplication status       |
+|-------|-------|-------|-------|-------|-------|-------|-------|
+|org1       |scaff1       |3.17       |1       |1       |1       |org1       |dereplication_representative       |
+|org2       |scaff2       |3.16       |1       |1       |1       |org1       |redundant       |
+
+
+GENE2 MISSING:
+|Organism |Scaffold       |Score       |Gene1       |Gene2       |Gene3       |Representative       |Dereplication status       |
+|-------|-------|-------|-------|-------|-------|-------|-------|
+|org3       |scaff3       |3.17       |1       |0       |1       |org1       |readded_by_content       |
+
+
+Now let's consider the second grouping with org4 as dereplication representative and divide this table by gene cluster content:
+
+ALL GENES PRESENT:
+|Organism |Scaffold       |Score       |Gene1       |Gene2       |Gene3       |Representative       |Dereplication status       |
+|-------|-------|-------|-------|-------|-------|-------|-------|
+|org4       |scaff4       |3.17       |1       |1       |1       |org4       |dereplication_representative       |
+|org7       |scaff7       |3.16       |1       |1       |1       |org4       |redundant       |
+
+
+GENE2 MISSING:
+|Organism |Scaffold       |Score       |Gene1       |Gene2       |Gene3       |Representative       |Dereplication status       |
+|-------|-------|-------|-------|-------|-------|-------|-------|
+|org5       |scaff5       |2.92       |1       |0       |1       |org4       |readded_by_score       |
+|org6       |scaff6       |3.12       |1       |0       |1       |org4       |readded_by_content       |
+|org8       |scaff8       |3.14       |1       |0       |1       |org4       |redundant       |
+
+
+The grouping where all genes are present contains a representative, so no recovery is required. The other grouping contains hits where gene2 is missing. Notice that org5's cblaster score (2.92) significantly deviates from the scores in the rest of this grouping. If recovery by score is enabled, cagecleaner will retain this score outlier. Equivalent to the org1 case, a random non-outlier hit will be selected to represent this grouping if recovery by content is enabled (in this case org6).
+
+To summarise, the filtered binary table for this example case will look like below:
+
+
+|Organism |Scaffold       |Score       |Gene1       |Gene2       |Gene3       |Representative       |Dereplication status       |
+|-------|-------|-------|-------|-------|-------|-------|-------|
+|org1       |scaff1       |3.17       |1       |1       |1       |org1       |dereplication_representative       |
+|org3       |scaff3       |3.17       |1       |0       |1       |org1       |readded_by_content       |
+|org4       |scaff4       |3.17       |1       |1       |1       |org4       |dereplication_representative       |
+|org5       |scaff5       |2.92       |1       |0       |1       |org4       |readded_by_score       |
+|org6       |scaff6       |3.12       |1       |0       |1       |org4       |readded_by_content       |
+
 ## Full help message
 ```
-usage: cagecleaner [-c CORES] [-h] [-v] [--verbose] [-s SESSION_FILE] [-g LOCAL_GENOME_FOLDER] [-o OUTPUT_DIR]
-                   [-t TEMP_DIR] [--keep_downloads] [--keep_dereplication] [--keep_intermediate]
-                   [-bys SCAFFOLDS_TO_BYPASS] [-bya ASSEMBLIES_TO_BYPASS] [-exs EXCLUDED_SCAFFOLDS]
-                   [-exa EXCLUDED_ASSEMBLIES] [--download_batch DOWNLOAD_BATCH] [-a ANI] [--no_recovery_content]
-                   [--no_recovery_score] [--min_z_score ZSCORE_OUTLIER_THRESHOLD]
+usage: cagecleaner [-c CORES] [-v] [-h] [--verbose] -s SESSION_FILE [-g GENOME_DIR] [-o OUTPUT_DIR] [-t TEMP_DIR] [--keep_downloads] [--keep_dereplication] [--keep_intermediate] [-bys BYPASS_SCAFFOLDS] [-byo BYPASS_ORGANISMS]
+                   [-exs EXCLUDED_SCAFFOLDS] [-exo EXCLUDED_ORGANISMS] [--download_batch DOWNLOAD_BATCH] [-a ANI] [--no_recovery_content] [--no_recovery_score] [--min_z_score ZSCORE_OUTLIER_THRESHOLD]
                    [--min_score_diff MINIMAL_SCORE_DIFFERENCE]
 
-    cagecleaner: A tool to remove redundancy from cblaster hits.
-    
-    cagecleaner reduces redundancy in cblaster hit sets by dereplicating the genomes containing the hits. 
-    It can also recover hits that would have been omitted by this dereplication if they have a different gene cluster content
-    or an outlier cblaster score.
-                                     
+                CAGEcleaner: A tool to remove redundancy from cblaster hits.
+   
+                CAGEcleaner reduces redundancy in cblaster hit sets by dereplicating the genomes containing the hits. 
+                It can also recover hits that would have been omitted by this dereplication if they have a different gene cluster content
+                or an outlier cblaster score.
+                
 
 General:
   -c CORES, --cores CORES
                         Number of cores to use (default: 1)
-  -h, --help            Show this help message and exit
   -v, --version         show program's version number and exit
+  -h, --help            Show this help message and exit
   --verbose             Enable verbose logging
 
 File inputs and outputs:
   -s SESSION_FILE, --session SESSION_FILE
                         Path to cblaster session file
-  -g LOCAL_GENOME_FOLDER, --genomes LOCAL_GENOME_FOLDER
-                        [Only relevant for local cblaster sessions] Path to local genome folder containing genome
-                        files. Accepted formats are FASTA and GenBank [.fasta; .fna; .fa; .gbff; .gbk; .gb]. Files
-                        can be gzipped. Folder can contain other files. (default: current working directory)
+  -g GENOME_DIR, --genomes GENOME_DIR
+                        [Only relevant for local cblaster sessions] Path to local genome folder containing genome files. Accepted formats are FASTA and GenBank [.fasta; .fna; .fa; .gbff; .gbk; .gb]. Files can be gzipped. Folder can
+                        contain other files. (default: current working directory)
   -o OUTPUT_DIR, --output OUTPUT_DIR
                         Output directory (default: current working directory)
   -t TEMP_DIR, --temp TEMP_DIR
@@ -91,18 +172,16 @@ File inputs and outputs:
   --keep_intermediate   Keep all intermediate data. This overrules other keep flags.
 
 Analysis inputs and outputs:
-  For local cblaster sessions, duplicate scaffold IDs can be further specified using the following format: <assembly_ID>:<scaffold_ID>.
+  For local cblaster sessions, duplicate scaffold IDs can be further specified using the following format: <organism_ID>:<scaffold_ID>. Discard any file extension.
 
-  -bys SCAFFOLDS_TO_BYPASS, --bypass_scaffolds SCAFFOLDS_TO_BYPASS
-                        Scaffold IDs that should bypass dereplication (comma-separated). These IDs will end up in
-                        the final output in any case.
-  -bya ASSEMBLIES_TO_BYPASS, --bypass_assemblies ASSEMBLIES_TO_BYPASS
-                        Assembly IDs that should bypass dereplication (comma-separated). These IDs will end up in
-                        the final output in any case.
+  -bys BYPASS_SCAFFOLDS, --bypass_scaffolds BYPASS_SCAFFOLDS
+                        Scaffold IDs in the binary table that should bypass dereplication (comma-separated). These will end up in the final output in any case.
+  -byo BYPASS_ORGANISMS, --bypass_organisms BYPASS_ORGANISMS
+                        Organisms in the binary table that should bypass dereplication (comma-separated). These will end up in the final output in any case.
   -exs EXCLUDED_SCAFFOLDS, --exclude_scaffolds EXCLUDED_SCAFFOLDS
-                        Scaffolds IDs to be excluded from the hit set (comma-separated).
-  -exa EXCLUDED_ASSEMBLIES, --exclude_assemblies EXCLUDED_ASSEMBLIES
-                        Assembly IDs to be excluded from the hit set (comma-seperated).
+                        Scaffolds IDs in the binary table to be excluded from the hit set (comma-separated).
+  -exo EXCLUDED_ORGANISMS, --exclude_organisms EXCLUDED_ORGANISMS
+                        Organisms in the binary table to be excluded from the hit set (comma-seperated).
 
 Download:
   --download_batch DOWNLOAD_BATCH
@@ -118,9 +197,9 @@ Hit recovery:
   --min_z_score ZSCORE_OUTLIER_THRESHOLD
                         z-score threshold to consider hits outliers (default: 2.0)
   --min_score_diff MINIMAL_SCORE_DIFFERENCE
-                        minimum cblaster score difference between hits to be considered different. Discards outlier
-                        hits with a score difference below this threshold. (default: 0.1)
+                        minimum cblaster score difference between hits to be considered different. Discards outlier hits with a score difference below this threshold. (default: 0.1)
 
-    Lucas De Vrieze, 2025
-    (c) Masschelein lab, VIB
+                Lucas De Vrieze, Miguel Biltjes
+                (c) 2025 Masschelein lab, VIB
+
 ```
