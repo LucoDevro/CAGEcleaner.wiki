@@ -151,11 +151,11 @@ usage: cagecleaner [--cores CORES] [-v] [-h] [--verbose] -s SESSION_FILE [-g GEN
                    [-c COVERAGE] [--low_mem] [-m MARGIN] [--strict] [--no_recovery_content] [--no_recovery_score]
                    [--min_z_score ZSCORE_OUTLIER_THRESHOLD] [--min_score_diff MINIMAL_SCORE_DIFFERENCE]
 
-                CAGEcleaner: A tool to remove redundancy from cblaster hits.
+                CAGEcleaner: A tool to remove redundancy among gene mining hits.
    
-                CAGEcleaner reduces redundancy in cblaster hit sets by dereplicating the genomes containing the hits. 
+                CAGEcleaner reduces redundancy in cblaster hit sets by dereplicating the genome (region)s containing the hits. 
                 It can also recover hits that would have been omitted by this dereplication if they have a different gene cluster content
-                or an outlier cblaster score.
+                or an outlier homology score.
                 
 
 General:
@@ -226,5 +226,5 @@ Hit recovery:
                         hits with a score difference below this threshold. (default: 0.1)
 
                 Lucas De Vrieze, Miguel Biltjes
-                (c) 2025 Masschelein lab, VIB
+                (c) 2026 Masschelein lab, VIB
 ```
