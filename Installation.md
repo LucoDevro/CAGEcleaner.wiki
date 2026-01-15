@@ -33,7 +33,7 @@ pip install .
 ```
 
 ## Installing from PyPi *[Not recommended]*
-`CAGEcleaner` is also installable from PyPi using `pip`, yet we do not recommend using this approach as some dependencies may not be available from PyPi (NCBI Datasets CLI, Entrez Direct, any2fasta) and therefore should be installed beforehand. So either make sure you have installed these dependencies separately, or use one of the other installation options.
+`CAGEcleaner` is also installable from PyPi using `pip`, yet we do not recommend using this approach as some dependencies are not available from PyPi (NCBI Datasets CLI, Entrez Direct, any2fasta, MMseqs2) and therefore should be installed beforehand. So either make sure you have installed these dependencies separately, or use one of the other installation options.
 ```
 pip install cagecleaner
 ```
