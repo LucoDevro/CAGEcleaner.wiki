@@ -1,4 +1,4 @@
-`CAGEcleaner` is a Python-based tool with auxiliary bash scripts, so should be able to run on macOS and Linux. The software dependencies are managed by `conda`.
+`CAGEcleaner` is a Python-based tool with auxiliary bash scripts, so should be able to run on macOS and Linux without too much hassle.
 
 This is the full list of software dependencies.
 
@@ -11,3 +11,4 @@ This is the full list of software dependencies.
   - skder>=1.3.1
   - cblaster>=1.3.20
   - any2fasta
+  - mmseqs2
