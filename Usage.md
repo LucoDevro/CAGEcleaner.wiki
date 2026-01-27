@@ -10,7 +10,7 @@ cagecleaner -s session.json -g <path_to_local_genome_folder>
 ```
 The local genome folder can contain FASTA or GenBank files. Accepted file extensions are .fasta, .fa, .fna, .gbff, .gbk and .gb (gzipping allowed). The simplest is to provide the path to the genome folder used when running `cblaster makedb`, which either contains FASTA and gff files, or GenBank files.
 
-If you want the more aggressive dereplication by neighbourhood, you can request that via the `--method` flag (here applied with a 10kb sequence margin added to both sides of the hit):
+If you want the more aggressive dereplication by neighbourhood *(in development)*, you can request that via the `--method` flag (here applied with a 10kb sequence margin added to both sides of the hit):
 ```
 cagecleaner -s session.json --method regions -m 10000
 ```
